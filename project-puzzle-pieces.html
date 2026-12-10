@@ -111,7 +111,7 @@
     .project-detail-grid { flex-direction: column; }
     .project-detail-media { position: static; width: 100%; }
   }
-  .project-detail-meta { margin: 0 0 12px; }
+  .project-detail-meta { margin: 0 0 12px; line-height: 1.5; }
   .project-detail-title { margin: 4px 0 28px; line-height: 1.3; }
   .project-detail-section { margin-bottom: 32px; }
   .project-detail-section:last-child { margin-bottom: 0; }
@@ -144,6 +144,68 @@
     border: none; padding: 0; cursor: pointer; transition: background 0.15s ease;
   }
   .carousel-dot.active { background: var(--teal-700); }
+
+  /* ============================= */
+  /* NEW: Project Details section  */
+  /* ============================= */
+  .section-header { text-align: center; margin-bottom: 24px; }
+  .section-header h2 {
+    display: inline-block; font-family: 'Shrikhand', cursive; font-size: 32px; font-weight: 400;
+    color: var(--ink-900); margin: 0 0 8px;
+  }
+  #project-details {
+    background: var(--cream-100);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .pd-intro-note { font-size: 14px; font-style: italic; color: #867f68; margin: 0 0 56px; }
+  .pd-row {
+    display: flex; align-items: flex-start; gap: clamp(24px, 5vw, 56px);
+    margin-bottom: 72px;
+  }
+  .pd-row:last-of-type { margin-bottom: 0; }
+  .pd-row-text { flex: 1 1 0; min-width: 0; }
+  .pd-row-visual { flex: 0.9 1 0; min-width: 0; }
+  @media (max-width: 800px) { .pd-row { flex-direction: column; } }
+  .pd-block { margin-bottom: 72px; }
+  .pd-block:last-child { margin-bottom: 0; }
+
+  .visual-placeholder {
+    border: 2px dashed #c9c0a3; border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #8a8370; font-size: 13px; font-style: italic; line-height: 1.5;
+    padding: 20px; min-height: 180px;
+  }
+
+  .decision-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 28px; }
+  @media (max-width: 900px) { .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card {
+    background: var(--white); border-radius: var(--radius-md);
+    border-left: 4px solid var(--teal-700);
+    padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .decision-card .visual-placeholder { min-height: 110px; font-size: 12px; padding: 12px; }
+  .decision-rationale { font-size: 14px; line-height: 1.55; margin: 0; }
+
+  .ba-pair { display: flex; align-items: center; gap: 20px; margin-top: 28px; }
+  @media (max-width: 800px) { .ba-pair { flex-direction: column; } }
+  .ba-col { flex: 1 1 0; min-width: 0; }
+  .ba-tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-700); background: var(--gray-200);
+    padding: 3px 10px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .ba-tag.after { color: var(--white); background: var(--teal-700); }
+  .ba-visual {
+    border-radius: var(--radius-md); overflow: hidden; border: 2px solid var(--ink-900);
+    aspect-ratio: 16 / 10;
+  }
+  .ba-visual img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: 100%; }
+  .ba-arrow { flex: 0 0 auto; font-size: 22px; color: var(--teal-700); align-self: center; }
+  @media (max-width: 800px) { .ba-arrow { transform: rotate(90deg); } }
+  .ba-caption { margin-top: 18px; font-size: 14px; color: var(--ink-700); }
 
   /* Footer (shared with homepage) */
   footer {
@@ -208,22 +270,22 @@
     <div class="project-detail-grid">
 
       <div class="project-detail-text">
-        <p class="project-detail-meta">Sole Product Designer on the Consolidation team | 3 months for MVP</p>
+        <p class="project-detail-meta">Sole Product Designer on the Consolidation team | Likely Duplicates Dashboard MVP | 3 months</p>
         <h3 class="project-detail-title">Putting the Puzzle Pieces Together: Unifying a Fragmented Workflow for Consolidation of Duplicate Filings</h3>
 
         <div class="project-detail-section">
           <p class="project-detail-label">Problem</p>
-          <p>There is nothing stopping an affirmative asylum applicant from applying more than once&hellip; and later consolidation of these duplicate applications is quite difficult. This manual process is highly tedious and complex&mdash;requiring detailed data validation across multiple applications and systems, while demanding system updates in a specific sequence to ensure consistency across all platforms.</p>
+          <p>There is nothing stopping an affirmative asylum applicant from applying more than once, which leads to a backlog of dispersed duplicate filings that must be found and consolidated. During discovery research, I found that Asylum Officers, Records Staff, and Support Staff were all intertwined in a highly tedious and complex consolidation process with no digital infrastructure or tracking to support them in accomplishing this work.</p>
         </div>
 
         <div class="project-detail-section">
           <p class="project-detail-label">Solution</p>
-          <p>We unified and streamlined the consolidation experience, introducing a centralized dashboard that brought all key actions and data into one place. This organized a previously fragmented process, reduced manual effort and cognitive load, and significantly improved efficiency for our users.</p>
+          <p>We unified and streamlined the consolidation experience by introducing the Likely Duplicates Dashboard, which centralized all key actions and data into one place. Our solution organized a previously fragmented process, reduced manual effort and cognitive load, and significantly improved efficiency for our users.</p>
         </div>
 
         <div class="project-detail-section">
           <p class="project-detail-label">Impact</p>
-          <p>We recorded an <strong>84% increase of admin closures</strong> right after release, signaling that duplicates were successfully closed!</p>
+          <p>We recorded an <strong>84% increase in duplicate closures</strong> right after launch, signaling successful consolidation!</p>
         </div>
       </div>
 
@@ -251,6 +313,114 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<section class="block" id="project-details">
+  <div class="wrap">
+    <div class="section-header">
+      <h2>—Project Details—</h2>
+    </div>
+
+    <!-- MY ROLE -->
+    <div class="pd-row">
+      <div class="pd-row-text">
+        <div class="project-detail-section">
+          <p class="project-detail-label">My Role</p>
+          <p>I was the sole Product Designer and owned the end-to-end design for the Likely Duplicates Dashboard, from early discovery through MVP. I worked alongside a Product Manager, a Lead Developer, and five additional engineers, and reported progress and decisions directly to policy stakeholders.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERATIVE RESEARCH -->
+    <div class="pd-row">
+      <div class="pd-row-text">
+        <div class="project-detail-section">
+          <p class="project-detail-label">Generative Research</p>
+          <p>The Consolidation team was assembled to address duplicate filings in the affirmative asylum case management system. Nothing stops an applicant from applying more than once, creating duplicates that must be found and consolidated. While the Lead Developer began working on the best combination of data to surface likely duplicates, I participated in a two-day site visit observing how Records Staff validate that filings belong to the same applicant and choose a primary filing from the group of duplicates. I then traced the rest of the consolidation workflow through interviews with a supervisor and Support Staff, from contingent system updates through closing secondary filings. That end-to-end view shaped our process mapping and later mockups.</p>
+        </div>
+      </div>
+      <div class="pd-row-visual">
+        <div class="ba-visual">
+          <img src="images/generative-research-workflow-map.png" alt="Workflow map from discovery research: the consolidation process across Officer, Records Staff, and Support Staff, with a problem call-out noted at each step" style="object-position: top left;">
+        </div>
+      </div>
+    </div>
+
+    <!-- DECISIONS -->
+    <div class="pd-block">
+      <div class="project-detail-section">
+        <p class="project-detail-label">Decisions</p>
+        <p>My research pointed to a few key challenges:</p>
+      </div>
+      <div class="decision-grid">
+        <div class="decision-card">
+          <p class="decision-rationale">Duplicate filings were scattered across the case management system with no clear way to tell which cases were duplicates, so I planned a dedicated space to group likely duplicates and flag them as such elsewhere in the system.</p>
+        </div>
+        <div class="decision-card">
+          <p class="decision-rationale">The data used to validate duplicates and determine a primary filing was spread across systems, so I planned to centralize it so it could be cross-checked across filings in the same group.</p>
+        </div>
+        <div class="decision-card">
+          <p class="decision-rationale">Field offices had no shared way to track their open consolidations (some built their own workaround, like a spreadsheet template). So I planned to add informative statuses for each duplicate group with tracking functionality.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAFT SOLUTION -->
+    <div class="pd-row">
+      <div class="pd-row-visual">
+        <div class="ba-visual">
+          <img src="images/draft-solution-dashboard.png" alt="Draft table-based Likely Duplicate Filings dashboard, showing grouped duplicate records with filters, action-needed statuses, and an assign-staff control">
+        </div>
+      </div>
+      <div class="pd-row-text">
+        <div class="project-detail-section">
+          <p class="project-detail-label">Draft Solution</p>
+          <p>I designed a table-based Likely Duplicates Dashboard that grouped likely duplicates together based on the Lead Developer's matching criteria. From there, users could review data across a group to validate whether filings were actually duplicates from the same applicant, and if so, which one should be the primary filing. Each group's status reflected its progress through the series of tasks necessary to consolidate it, and could be tracked directly in the table.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVALUATIVE RESEARCH & STAKEHOLDER SCOPE CHANGES -->
+    <div class="pd-block">
+      <div class="project-detail-section">
+        <p class="project-detail-label">Evaluative Research &amp; Stakeholder Scope Changes</p>
+        <p>At this point I ran into a new challenge: I was designing the solution to fit the current workflow, but our policy stakeholders were separately proposing a new workflow to their leadership, which they had assumed wouldn't affect our solution. I didn't know whether the new workflow would be accepted, but given our short timeline, we couldn't afford to wait and find out. That meant revisiting our workflow mapping and a scramble of collaboration sessions, but eventually, I built a workflow mapping that could support both the old and new workflows, which we finalized right before usability testing.</p>
+          <p>Separately, earlier design critiques had pushed me to reconsider the table design in favor of something more approachable. That timing turned out to matter: I was able to prepare mockups of table alternatives and test them with users. The results clearly indicated that users preferred a card-based design over the table.</p>
+      </div>
+    </div>
+
+    <!-- DECISIONS (round two) -->
+    <div class="pd-block">
+      <div class="project-detail-section">
+        <p class="project-detail-label">Decisions</p>
+        <p>During usability testing, users showed a clear preference for the card-based design. I continued refining the card option, focusing on scannability and making discrepancies between duplicate filings easy to spot.</p>
+      </div>
+    </div>
+
+    <!-- FINAL SOLUTION -->
+    <div class="pd-block">
+      <div class="project-detail-section">
+        <p class="project-detail-label">Final Solution</p>
+        <p>Finally, we presented the Likely Duplicates Dashboard with the updated workflow changes and card-based design.</p>
+      </div>
+      <div class="ba-pair">
+        <div class="ba-col">
+          <span class="ba-tag">Before</span>
+          <div class="ba-visual">
+            <img src="images/draft-solution-dashboard.png" alt="Draft table-based Likely Duplicate Filings dashboard, before the card-based redesign">
+          </div>
+        </div>
+        <div class="ba-arrow">&#8594;</div>
+        <div class="ba-col">
+          <span class="ba-tag after">After</span>
+          <div class="ba-visual">
+            <img src="images/puzzle-pieces-1.png" alt="Updated card-based Likely Duplicates Dashboard — the Group Filings view comparing duplicate applicant records side by side">
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
